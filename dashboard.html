@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bronn - Vendor Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 font-sans text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <header class="bg-slate-900 text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <span class="text-2xl font-bold tracking-tight text-indigo-400">Bronn</span>
+        <span class="bg-slate-800 text-slate-400 text-xs px-2.5 py-1 rounded-md border border-slate-700">Vendor Live view</span>
+      </div>
+      <a href="index.html" class="text-sm bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-lg transition border border-slate-700">
+        &larr; Back to Landing Page
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 py-8 space-y-8">
+    
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Tables</p>
+        <p class="text-2xl font-extrabold text-slate-900 mt-1">6</p>
+      </div>
+      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+        <p class="text-xs font-semibold text-emerald-600 uppercase tracking-wider">Available Now</p>
+        <p id="total-available" class="text-2xl font-extrabold text-emerald-600 mt-1">6</p>
+      </div>
+      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+        <p class="text-xs font-semibold text-rose-600 uppercase tracking-wider">Occupied Now</p>
+        <p id="total-occupied" class="text-2xl font-extrabold text-rose-600 mt-1">0</p>
+      </div>
+      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+        <p class="text-xs font-semibold text-indigo-600 uppercase tracking-wider">Live Scan Activity</p>
+        <p class="text-2xl font-extrabold text-indigo-600 mt-1">Stable</p>
+      </div>
+    </div>
+
+    <div class="space-y-4">
+      <div class="flex justify-between items-center">
+        <h2 class="text-xl font-bold text-slate-900">Main Dining Floor Plan</h2>
+        <p class="text-xs text-slate-500 italic">💡 Click any table below to toggle its live status</p>
+      </div>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        
+        <div onclick="toggleTable(this)" class="table-card bg-white p-6 rounded-2xl border-2 border-emerald-500 shadow-sm hover:shadow-md cursor-pointer transition transform hover:-translate-y-0.5">
+          <div class="flex justify-between items-start">
+            <h3 class="font-bold text-lg text-slate-900">Table 01</h3>
+            <span class="status-badge bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full">Available</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-2">Capacity: 2 Seats</p>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex justify-between">
+            <span>QR Code Generated</span>
+            <span class="text-indigo-600 font-medium">View QR</span>
+          </div>
+        </div>
+
+        <div onclick="toggleTable(this)" class="table-card bg-white p-6 rounded-2xl border-2 border-emerald-500 shadow-sm hover:shadow-md cursor-pointer transition transform hover:-translate-y-0.5">
+          <div class="flex justify-between items-start">
+            <h3 class="font-bold text-lg text-slate-900">Table 02</h3>
+            <span class="status-badge bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full">Available</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-2">Capacity: 4 Seats</p>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex justify-between">
+            <span>QR Code Generated</span>
+            <span class="text-indigo-600 font-medium">View QR</span>
+          </div>
+        </div>
+
+        <div onclick="toggleTable(this)" class="table-card bg-white p-6 rounded-2xl border-2 border-emerald-500 shadow-sm hover:shadow-md cursor-pointer transition transform hover:-translate-y-0.5">
+          <div class="flex justify-between items-start">
+            <h3 class="font-bold text-lg text-slate-900">Table 03</h3>
+            <span class="status-badge bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full">Available</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-2">Capacity: 4 Seats</p>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex justify-between">
+            <span>QR Code Generated</span>
+            <span class="text-indigo-600 font-medium">View QR</span>
+          </div>
+        </div>
+
+        <div onclick="toggleTable(this)" class="table-card bg-white p-6 rounded-2xl border-2 border-emerald-500 shadow-sm hover:shadow-md cursor-pointer transition transform hover:-translate-y-0.5">
+          <div class="flex justify-between items-start">
+            <h3 class="font-bold text-lg text-slate-900">Table 04</h3>
+            <span class="status-badge bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full">Available</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-2">Capacity: 6 Seats</p>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex justify-between">
+            <span>QR Code Generated</span>
+            <span class="text-indigo-600 font-medium">View QR</span>
+          </div>
+        </div>
+
+        <div onclick="toggleTable(this)" class="table-card bg-white p-6 rounded-2xl border-2 border-emerald-500 shadow-sm hover:shadow-md cursor-pointer transition transform hover:-translate-y-0.5">
+          <div class="flex justify-between items-start">
+            <h3 class="font-bold text-lg text-slate-900">Table 05</h3>
+            <span class="status-badge bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full">Available</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-2">Capacity: 2 Seats</p>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex justify-between">
+            <span>QR Code Generated</span>
+            <span class="text-indigo-600 font-medium">View QR</span>
+          </div>
+        </div>
+
+        <div onclick="toggleTable(this)" class="table-card bg-white p-6 rounded-2xl border-2 border-emerald-500 shadow-sm hover:shadow-md cursor-pointer transition transform hover:-translate-y-0.5">
+          <div class="flex justify-between items-start">
+            <h3 class="font-bold text-lg text-slate-900">Table 06</h3>
+            <span class="status-badge bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full">Available</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-2">Capacity: 8 Seats</p>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex justify-between">
+            <span>QR Code Generated</span>
+            <span class="text-indigo-600 font-medium">View QR</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function toggleTable(cardElement) {
+      const badge = cardElement.querySelector('.status-badge');
+      const isAvailable = badge.innerText === "Available";
+
+      if (isAvailable) {
+        // Change table visual layout to Occupied (Red)
+        badge.innerText = "Occupied";
+        badge.classList.replace('bg-emerald-100', 'bg-rose-100');
+        badge.classList.replace('text-emerald-800', 'text-rose-800');
+        cardElement.classList.replace('border-emerald-500', 'border-rose-500');
+      } else {
+        // Change table visual layout back to Available (Green)
+        badge.innerText = "Available";
+        badge.classList.replace('bg-rose-100', 'bg-emerald-100');
+        badge.classList.replace('text-rose-800', 'text-emerald-800');
+        cardElement.classList.replace('border-rose-500', 'border-emerald-500');
+      }
+
+      // Automatically recalculate the overview statistics bar metrics dynamically!
+      updateStats();
+    }
+
+    function updateStats() {
+      const allBadges = document.querySelectorAll('.status-badge');
+      let availableCount = 0;
+      let occupiedCount = 0;
+
+      allBadges.forEach(badge => {
+        if (badge.innerText === "Available") availableCount++;
+        else occupiedCount++;
+      });
+
+      document.getElementById('total-available').innerText = availableCount;
+      document.getElementById('total-occupied').innerText = occupiedCount;
+    }
+  </script>
+</body>
+</html>
